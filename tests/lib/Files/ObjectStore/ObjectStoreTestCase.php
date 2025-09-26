@@ -90,11 +90,17 @@ abstract class ObjectStoreTestCase extends TestCase {
 		$instance = $this->getInstance();
 
 		try {
+			set_error_handler(
+				fn (int $errno, string $errstr) => $this->assertEquals('Failed to open stream: HTTP request failed! HTTP/1.1 404 Not Found', $errstr),
+				E_USER_WARNING
+			);
 			$instance->readObject('non-existing');
 			$this->fail();
 		} catch (\Exception $e) {
 			// dummy assert to keep phpunit happy
 			$this->assertEquals(1, 1);
+		} finally {
+			restore_error_handler();
 		}
 	}
 
