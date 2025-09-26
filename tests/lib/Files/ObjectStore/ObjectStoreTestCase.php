@@ -92,7 +92,9 @@ abstract class ObjectStoreTestCase extends TestCase {
 		$warnings = [];
 		try {
 			set_error_handler(
-				fn (int $errno, string $errstr) => $warnings[] = $errstr,
+				function (int $errno, string $errstr) use (&$warnings): void {
+					$warnings[] = $errstr;
+				},
 				E_USER_WARNING
 			);
 			$instance->readObject('non-existing');
