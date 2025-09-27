@@ -95,7 +95,6 @@ abstract class ObjectStoreTestCase extends TestCase {
 				function (int $errno, string $errstr) use (&$warnings): void {
 					$warnings[] = $errstr;
 				},
-				E_USER_WARNING
 			);
 			$instance->readObject('non-existing');
 			$this->fail();
